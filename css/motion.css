@@ -1,0 +1,26 @@
+/* سکشن‌های لایه‌ای: بدون فاصله، هر سکشن روی قبلی بالا می‌آید */
+.page-shell > section,.page-shell > footer[id]{position:sticky;margin:0;border-radius:30px 30px 0 0}
+.page-shell > section:not(.hero),.page-shell > footer[id]{padding-block:clamp(40px,4.4vw,64px);box-shadow:0 -18px 40px rgba(43,24,12,.14)}
+.page-shell > footer[id]{padding-bottom:32px}
+/* هنگام باز بودن مودال تعرفه، سکشن آن روی همه قرار می‌گیرد */
+.page-shell > section:has(.chidino-pricing-modal:not([hidden])){z-index:900!important;transform:none!important;filter:none!important}
+@media(max-width:480px){.page-shell > section,.page-shell > footer[id]{border-radius:22px 22px 0 0}}
+
+/* هدر چسبان */
+html{overflow-anchor:none;scroll-padding-top:84px;scrollbar-color:var(--orange) #2a201c;scrollbar-width:thin}
+.stuck-bar{position:fixed;top:0;inset-inline:0;z-index:1000}
+.stuck-bar .site-header{height:72px;background:#fffcf8;box-shadow:0 8px 24px rgba(43,24,12,.1);animation:header-in .35s var(--ease)}
+.stuck-bar .brand{width:150px;height:60px}
+.stuck-bar .brand img{max-width:142px;max-height:54px}
+.stuck-bar .mobile-menu{top:76px}
+@keyframes header-in{from{transform:translateY(-100%)}}
+
+/* اسکرول‌بار کاستوم (WebKit) */
+@supports selector(::-webkit-scrollbar){
+  html{scrollbar-color:auto;scrollbar-width:auto}
+  html::-webkit-scrollbar{width:11px}
+  html::-webkit-scrollbar-track{background:#2a201c}
+  html::-webkit-scrollbar-thumb{background:var(--orange);border:2px solid #2a201c;border-radius:20px}
+  html::-webkit-scrollbar-thumb:hover{background:var(--orange-2)}
+}
+@media(prefers-reduced-motion:reduce){.stuck-bar .site-header{animation:none}}
